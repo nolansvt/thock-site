@@ -1,0 +1,66 @@
+/* Colours of the app icon and of the App Store pictures. */
+:root {
+  color-scheme: light dark;
+  --rust: #7d2c15; --ember: #ea5b2a; --plum: #1d1a24; --cream: #ffece2;
+  --page: #f5f2f4; --text: #221f29; --soft: #5f5968; --link: #ad3d12;
+  --rounded: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #1d1a24; --text: #f3eff4; --soft: #b3acbb; --link: #ff9468; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--text); font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--link); }
+a:focus-visible, video:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--rounded); line-height: 1.12; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 750; letter-spacing: -0.015em; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0.8rem 0 0; }
+
+/* One language at a time once the script has chosen; both without it. */
+[data-shown="en"] .pitch[lang="fr"], [data-shown="en"] main[lang="fr"],
+[data-shown="fr"] .pitch[lang="en"], [data-shown="fr"] main[lang="en"] { display: none; }
+
+.hero { background: linear-gradient(135deg, var(--rust), #4a2320 45%, var(--plum)); color: var(--cream); padding: 1.25rem max(1.25rem, calc(50vw - 33rem)) 4rem; }
+.bar { display: flex; justify-content: space-between; align-items: center; }
+.bar a { color: inherit; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font: 750 1.2rem var(--rounded); }
+.languages { display: flex; gap: 0.25rem; }
+.languages a { padding: 0.4rem 0.75rem; border-radius: 8px; }
+.languages a:hover { background: #ffffff1a; }
+.languages a[aria-current] { background: #ffffff26; }
+
+/* The name in keycaps: they go down once on arrival, then when their key is pressed. */
+.keys { display: flex; gap: clamp(0.35rem, 1.2vw, 0.8rem); margin: clamp(2.5rem, 6vw, 4rem) 0 clamp(2.75rem, 8vw, 6rem); }
+.keys kbd {
+  flex: 0 1 8.5rem; aspect-ratio: 1; display: grid; place-items: start; padding: clamp(0.5rem, 1.8vw, 1.2rem);
+  font: 700 clamp(1.4rem, 5vw, 3.4rem)/1 var(--rounded); color: var(--cream);
+  background: linear-gradient(#4b4350, #3a3340); border-radius: 16%;
+  box-shadow: inset 0 2px 0 #ffffff2e, 0 0.7em 0 -0.05em #221d28, 0 1em 1.2em #0007;
+  transition: transform 70ms ease-out, box-shadow 70ms ease-out;
+  animation: press 260ms ease-out calc(500ms + var(--i, 0) * 130ms);
+}
+.keys kbd:nth-child(2) { --i: 1; } .keys kbd:nth-child(3) { --i: 2; } .keys kbd:nth-child(4) { --i: 3; }
+.keys kbd:last-child { --i: 4; background: linear-gradient(#f26a38, #d64c1d); box-shadow: inset 0 2px 0 #ffffff55, 0 0.7em 0 -0.05em #7c2408, 0 1em 1.2em #0007; }
+.keys kbd.down { transform: translateY(0.14em); box-shadow: inset 0 2px 0 #ffffff1f, 0 0.45em 0 -0.05em #17131b, 0 0.5em 0.6em #0007; }
+@keyframes press { 40% { transform: translateY(0.14em); } }
+
+.pitch h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -0.025em; max-width: 15em; }
+.pitch p { font-size: 1.2rem; max-width: 34em; }
+.pitch .status { font-size: 1.0625rem; font-weight: 600; color: #ffb594; }
+.pitch video { width: 100%; margin-top: 2.5rem; border-radius: 14px; background: var(--plum); }
+.pitch + .pitch { margin-top: 3rem; }
+
+main { max-width: 68.5rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; }
+.feature { display: grid; grid-template-columns: 5fr 8fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
+.feature img { border-radius: 12px; }
+.feature p, .private p { color: var(--soft); max-width: 36em; }
+.private { padding-top: clamp(3.5rem, 8vw, 6rem); }
+.help { margin-top: clamp(3.5rem, 8vw, 6rem); padding-top: 2.5rem; border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent); }
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 2rem 3rem; margin-top: 1.75rem; }
+.answers p { margin-top: 0.35rem; color: var(--soft); }
+
+@media (max-width: 46rem) { .feature { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .keys kbd { animation: none; transition: none; } }
